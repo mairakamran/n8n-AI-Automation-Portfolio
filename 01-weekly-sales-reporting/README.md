@@ -50,11 +50,6 @@ The workflow:
 
 Successfully automated the weekly sales reporting process, reducing the need for manual calculations and repetitive reporting tasks.
 
-## 📂 Project Files
-
-- `workflow.json` - Exported n8n workflow.
-- `screenshots/` - Workflow screenshots.
-
 ## 📝 Project Type
 
 Beginner learning project built as part of my n8n automation learning journey.
