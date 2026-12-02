@@ -1,28 +1,10 @@
 
+## Hi, I'm Maira 👋
 
-# 👩‍💻 n8n & AI Automation Portfolio
+**Aspiring Automation Specialist**: I build workflows that take repetitive work off people's plates.
 
-Welcome to my portfolio!
+- 🔧 Currently learning: **n8n**, JavaScript, APIs and AI integrations
+- 🚀 Featured project: [Weekly Sales Reporting Automation](https://github.com/mairakamran/n8n-AI-Automation-Portfolio/tree/main/01-weekly-sales-reporting)
+- 🎯 Goal: help businesses save time with practical automation
 
-I'm learning and building practical automation solutions using **n8n, JavaScript, APIs, and AI integrations**.
-
-## 🚀 Projects
-
-### 01. Weekly Sales Reporting Automation
-**Tools:** n8n, JavaScript, API, Discord
-
-An automated workflow that processes sales data, calculates Booked orders, sends reports to Discord, and prepares Processing orders for review.
-
-## 🛠️ Skills
-
-- Workflow Automation (n8n)
-- JavaScript
-- API Integrations
-- JSON Data Processing
-- AI Automation
-
-## 🎯 Goal
-
-To build practical automation solutions that help businesses reduce repetitive tasks, save time, and improve efficiency.
-
-**More projects coming soon!**
+**Tools:** n8n · JavaScript · Python · REST APIs · Discord / Slack integrations
