@@ -1,55 +1,56 @@
 # 01 - Weekly Sales Reporting Automation
 
-## 📌 Project Overview
+> Built while completing the **official n8n Level 1 course**. It's the course's certification project, done and documented as part of my n8n learning journey.
 
-This project automates the weekly sales reporting process for an Analytics Manager at ABCorp using n8n.
+![Workflow overview](screenshots/workflow_ss.png)
 
-The goal is to reduce repetitive manual work, minimize calculation errors, and make sales reporting more efficient.
+## 📌 Overview
+
+This n8n workflow automates the weekly sales reporting process for an Analytics Manager at the (fictional) company ABCorp. It removes repetitive manual work and the risk of calculation errors.
 
 ## 🏢 Business Problem
 
-The Analytics Manager manually collects sales data from a legacy data warehouse and performs several tasks every Monday:
+Every Monday, the Analytics Manager pulls sales data from a legacy data warehouse and by hand:
 
-- Calculates the total value of Booked orders.
-- Announces the Booked sales total in the company Discord.
-- Creates a table of Processing orders for Sales Managers to review.
+1. Calculates the total value of **Booked** orders.
+2. Announces that total in the company Discord.
+3. Builds a table of **Processing** orders for Sales Managers to review.
 
-This manual process is time-consuming and prone to human error.
+This takes time and leads to mistakes.
 
-## 💡 Automation Solution
+## 💡 Solution: how the workflow runs
 
-I built an n8n workflow that automates the reporting process.
+| Step | Node | What it does |
+|------|------|--------------|
+| 1 | `TriggerMondays9am` | Runs automatically every Monday at 09:00 (a manual trigger is also included for testing) |
+| 2 | `GetDataFromWarehouse` | Fetches sales orders from the warehouse API (HTTP Request + header auth) |
+| 3 | `CheckOrderStatus` | Splits orders: *Processing* orders (for employee "Mario", per the course brief) go one way, everything else goes the other |
+| 4 | `SetProcessingData` → `UpsertOrders` | Keeps `orderID` + `employeeName` and upserts them into an n8n Data Table |
+| 5 | `CalculateBookedOrders` | JavaScript Code node that counts the booked orders and adds up their value |
+| 6 | `Discord` | Posts the weekly summary to a Discord channel through a webhook |
 
-The workflow:
+## 📸 Results
 
-1. Retrieves sales order data through an API.
-2. Separates orders based on their status.
-3. Calculates the total value of Booked orders using JavaScript.
-4. Sends the Booked sales summary to Discord.
-5. Creates a table containing Processing orders for Sales Managers.
+**Discord announcement**
 
-## 🛠️ Tools & Technologies
+![Discord message](screenshots/discord_ss.png)
 
-- n8n
-- JavaScript
-- API Integration
-- Discord
-- JSON Data Processing
+**Processing orders table**
 
-## 📚 Skills Demonstrated
+![Processing orders table](screenshots/processingorderstable_ss.png)
 
-- Workflow design
-- Data processing
-- JavaScript calculations
-- Conditional logic
-- API integration
-- Automated reporting
-- Discord integration
+## 🛠️ Tools & Skills
+
+n8n · JavaScript · REST API / HTTP Request · Header authentication · Conditional logic (IF) · n8n Data Tables · Discord webhooks · Scheduling
+
+## ▶️ How to use it
+
+1. In n8n, go to **Workflows → Import from File** and choose `workflow.json`.
+2. Open **GetDataFromWarehouse**, create your own *Header Auth* credential, and replace `YOUR_ASSESSMENT_ID` with your own value.
+3. Open **Discord** and add your own Discord webhook credential.
+4. Create a Data Table called `processingOrders` with the columns `orderID` (number) and `employeeName` (string), and select it in **UpsertOrders**.
+5. Click **Execute workflow** to test, then activate the workflow so it runs every Monday.
 
 ## 🎯 Outcome
 
-Successfully automated the weekly sales reporting process, reducing the need for manual calculations and repetitive reporting tasks.
-
-## 📝 Project Type
-
-Beginner learning project built as part of my n8n automation learning journey.
+The full weekly reporting routine now runs with no manual work: no calculations, no copy-pasting, no forgotten announcements.
